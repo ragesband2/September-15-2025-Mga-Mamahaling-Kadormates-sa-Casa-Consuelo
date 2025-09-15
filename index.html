@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mga Mamahaling Kadormates</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f0e6ff;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #6a1b9a;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: #e1bee7;
+            color: #4a148c;
+            font-weight: bold;
+        }
+        
+        tr:hover {
+            background-color: #f3e5f5;
+        }
+        
+        .clickable {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .clickable:hover {
+            transform: scale(1.02);
+        }
+        
+        .image-container {
+            display: none;
+            margin-top: 10px;
+            text-align: center;
+        }
+        
+        .image-container img {
+            max-width: 200px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .text-overlay {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #fff3e0;
+            border-left: 4px solid #ff9800;
+            border-radius: 5px;
+            font-style: italic;
+        }
+        
+        /* Animation Effects */
+        @keyframes hueShift {
+            0% { filter: hue-rotate(0deg); }
+            25% { filter: hue-rotate(90deg); }
+            50% { filter: hue-rotate(180deg); }
+            75% { filter: hue-rotate(270deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        @keyframes glowEffect {
+            0%, 100% { box-shadow: 0 0 5px #ffeb3b; }
+            50% { box-shadow: 0 0 20px #ff5722, 0 0 30px #ff9800; }
+        }
+        
+        .animate-hue {
+            animation: hueShift 2s ease-in-out infinite;
+        }
+        
+        .glow-effect {
+            animation: glowEffect 2s ease-in-out infinite;
+        }
+        
+        .color-shift {
+            animation: colorShift 2s ease-in-out infinite;
+        }
+        
+        @keyframes colorShift {
+            0% { color: #d32f2f; }
+            33% { color: #1976d2; }
+            66% { color: #388e3c; }
+            100% { color: #d32f2f; }
+        }
+        
+        .voice-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .voice-wave {
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, #ff4081, #e91e63);
+            border-radius: 50%;
+            animation: pulse 1s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            from { transform: scale(1); opacity: 1; }
+            to { transform: scale(1.2); opacity: 0.7; }
+        }
+        
+        .audio-controls {
+            margin-top: 10px;
+        }
+        
+        button {
+            background-color: #9c27b0;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-right: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        button:hover {
+            background-color: #7b1fa2;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Mga Mamahaling Kadormates sa Casa Consuelo</h1>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Ngalan</th>
+                    <th>Papel</th>
+                    <th>Aksyon</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="clickable" data-name="Angeline">
+                        Angeline
+                        <div class="image-container" id="img-Angeline">
+                            <img src="https://picsum.photos/seed/angeline/200/150.jpg" alt="Angeline">
+                        </div>
+                        <div class="text-overlay" id="text-Angeline">
+                            Unang pag-ibig ko na 9 taon na heartbreak. Bipolar din pala siya. Nakita ko na rin ang tunay na pag-ibig sa kanya kahit na napasama sa Grade 10 drama nila.
+                        </div>
+                        <div class="voice-indicator" id="voice-Angeline">
+                            <div class="voice-wave"></div>
+                            <span>Sa aking puso...</span>
+                        </div>
+                        <div class="audio-controls">
+                            <button onclick="playVoice('angeline')">Tugtugin</button>
+                        </div>
+                    </td>
+                    <td>Z-axis (Unang Ex)</td>
+                    <td><button onclick="toggleInteraction('Angeline')">Mag-click</button></td>
+                </tr>
+                
+                <tr>
+                    <td class="clickable" data-name="Zaira">
+                        Zaira
+                        <div class="image-container" id="img-Zaira">
+                            <img src="https://picsum.photos/seed/zaira/200/150.jpg" alt="Zaira">
+                        </div>
+                        <div class="text-overlay" id="text-Zaira">
+                            Huling pag-ibig at kaibigan. Kahawig ng ngiti ni Ate Den-den. Gusto kong ligawan pero nahadlangan ng divorce sa unang asawa.
+                        </div>
+                        <div class="voice-indicator" id="voice-Zaira">
+                            <div class="voice-wave"></div>
+                            <span>Hindi pa ako handa...</span>
+                        </div>
+                        <div class="audio-controls">
+                            <button onclick="playVoice('zaira')">Tugtugin</button>
+                        </div>
+                    </td>
+                    <td>Z-axis (Huling Pag-ibig)</td>
+                    <td><button onclick="toggleInteraction('Zaira')">Mag-click</button></td>
+                </tr>
+                
+                <tr>
+                    <td class="clickable" data-name="Reinalyn">
+                        Reinalyn
+                        <div class="image-container" id="img-Reinalyn">
+                            <img src="https://picsum.photos/seed/reinalyn/200/150.jpg" alt="Reinalyn">
+                        </div>
+                        <div class="text-overlay" id="text-Reinalyn">
+                            R-axis - Isang kaibigan na nagustuhan ko. Hindi pa ako nakikipagrelasyon dahil sa mga nakaraang trauma.
+                        </div>
+                        <div class="voice-indicator" id="voice-Reinalyn">
+                            <div class="voice-wave"></div>
+                            <span>Baka masaktan ka...</span>
+                        </div>
+                        <div class="audio-controls">
+                            <button onclick="playVoice('reinalyn')">Tugtugin</button>
+                        </div>
+                    </td>
+                    <td>R-axis</td>
+                    <td><button onclick="toggleInteraction('Reinalyn')">Mag-click</button></td>
+                </tr>
+                
+                <tr>
+                    <td class="clickable" data-name="Veronica">
+                        Veronica
+                        <div class="image-container" id="img-Veronica">
+                            <img src="https://picsum.photos/seed/veronica/200/150.jpg" alt="Veronica">
+                        </div>
+                        <div class="text-overlay" id="text-Veronica">
+                            V-axis - Nagustuhan ko rin. Gusto ko lang na mahalin ako ng tapat kahit walang kasal.
+                        </div>
+                        <div class="voice-indicator" id="voice-Veronica">
+                            <div class="voice-wave"></div>
+                            <span>Kailangan mo pa ba...</span>
+                        </div>
+                        <div class="audio-controls">
+                            <button onclick="playVoice('veronica')">Tugtugin</button>
+                        </div>
+                    </td>
+                    <td>V-axis</td>
+                    <td><button onclick="toggleInteraction('Veronica')">Mag-click</button></td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <p style="margin-top: 30px; text-align: center; color: #6a1b9a;">
+            "Kung may gusto kayo sakin 100% mamahalin ko kayo. Wag lang busted kaya takot ako magform ng relationship."
+        </p>
+    </div>
+
+    <script>
+        // Audio setup (using Web Speech API)
+        const synth = window.speechSynthesis;
+        let currentUtterance = null;
+
+        function playVoice(name) {
+            stopCurrentVoice();
+            
+            const messages = {
+                angeline: "Sa aking puso... Si Angeline ang unang pag-ibig ko na 9 taon na heartbreak.",
+                zaira: "Hindi pa ako handa... Si Zaira ang huling pag-ibig at kaibigan.",
+                reinalyn: "Baka masaktan ka... Si Reinalyn ang R-axis na gustuhin ko.",
+                veronica: "Kailangan mo pa ba... Si Veronica ang V-axis na nagustuhan ko."
+            };
+            
+            const utterance = new SpeechSynthesisUtterance(messages[name]);
+            utterance.rate = 0.8;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+            
+            currentUtterance = utterance;
+            synth.speak(utterance);
+        }
+
+        function stopCurrentVoice() {
+            if (synth.speaking && currentUtterance) {
+                synth.cancel();
+                currentUtterance = null;
+            }
+        }
+
+        function toggleInteraction(name) {
+            const imageContainer = document.getElementById(`img-${name}`);
+            const textOverlay = document.getElementById(`text-${name}`);
+            const voiceIndicator = document.getElementById(`voice-${name}`);
+            
+            // Toggle visibility
+            imageContainer.style.display = imageContainer.style.display === 'none' ? 'block' : 'none';
+            textOverlay.style.display = textOverlay.style.display === 'none' ? 'block' : 'none';
+            voiceIndicator.style.display = voiceIndicator.style.display === 'none' ? 'flex' : 'none';
+            
+            // Apply animations
+            const clickableElement = document.querySelector(`[data-name="${name}"]`);
+            
+            // Remove existing animation classes
+            clickableElement.classList.remove('animate-hue', 'glow-effect', 'color-shift');
+            
+            // Add animation classes based on current state
+            if (imageContainer.style.display !== 'none') {
+                clickableElement.classList.add('animate-hue');
+                setTimeout(() => {
+                    clickableElement.classList.remove('animate-hue');
+                    clickableElement.classList.add('glow-effect');
+                }, 2000);
+                
+                setTimeout(() => {
+                    clickableElement.classList.remove('glow-effect');
+                    clickableElement.classList.add('color-shift');
+                }, 4000);
+            }
+        }
+
+        // Initialize all voice indicators as hidden
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.voice-indicator').forEach(indicator => {
+                indicator.style.display = 'none';
+            });
+        });
+
+        // Stop voice when leaving page
+        window.addEventListener('beforeunload', stopCurrentVoice);
+    </script>
+</body>
+</html>
